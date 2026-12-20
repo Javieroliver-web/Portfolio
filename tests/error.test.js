@@ -82,3 +82,23 @@ test('una misma IP no puede mandar más de 10 informes seguidos', async () => {
     assert.deepStrictEqual(estados.slice(0, 10), Array(10).fill(202));
     assert.deepStrictEqual(estados.slice(10), [429, 429]);
 });
+
+// 17/12/2026: el navegador de Instagram en Android mete su propio script (iabjs://) y, al salir de la
+// página, falla «Java object is gone». No es un fallo de la web: no debe llegar a Discord.
+test('los errores de scripts del navegador o de extensiones no llegan a Discord', async () => {
+    const antes = enviados.length;
+    const ajenos = [
+        { source: 'iabjs://navigation_performance_logger_android', stack: 'Error: Error invoking postMessage: Java object is gone\n    at sendDataToNative (iabjs://navigation_performance_logger_android:1:11722)' },
+        { source: 'chrome-extension://abcdef/content.js', stack: '' },
+        { source: 'https://portfolio-javieroliver-web.vercel.app/', stack: 'Error: x\n    at f (moz-extension://123/inject.js:1:2)' },
+    ];
+    for (const a of ajenos) {
+        const res = await enviar({ body: JSON.stringify({ site: 'portfolio', message: `ajeno ${Math.random()}`, ...a }) });
+        assert.strictEqual(res.estado, 202);
+        assert.strictEqual(res.json.ignored, true);
+    }
+    assert.strictEqual(enviados.length, antes, 'nada llega a Discord');
+    const propio = await enviar({ body: JSON.stringify({ site: 'portfolio', message: `propio ${Math.random()}`,
+        source: 'https://portfolio-javieroliver-web.vercel.app/js/main.js', stack: 'Error\n    at main.js:3:1' }) });
+    assert.strictEqual(propio.json.ignored, undefined);
+});

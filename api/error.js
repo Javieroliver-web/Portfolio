@@ -46,6 +46,10 @@ function overLimit(ip, now) {
     return false;
 }
 
+// Scripts que mete el navegador o una extensión, no las webs (17/12/2026: el navegador de Instagram
+// en Android, iabjs://, fallaba con «Java object is gone» al salir de la página). No son fallos de Javier.
+const AJENO = /\b(?:iabjs|chrome-extension|moz-extension|safari-extension|safari-web-extension|webkit-masked-url):\/\//i;
+
 const cap = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
 
 export default async function handler(req, res) {
@@ -89,6 +93,10 @@ export default async function handler(req, res) {
         page: cap(body.page, 200),
         userAgent: cap(req.headers['user-agent'], 160),
     };
+
+    if (AJENO.test(report.source) || AJENO.test(report.stack)) {
+        return res.status(202).json({ ok: true, ignored: true });
+    }
 
     const key = `${report.site}|${report.message}|${report.source}:${report.line}`;
     const now = Date.now();
