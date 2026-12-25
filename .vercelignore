@@ -1,2 +1,9 @@
 # Los tests no forman parte de la web: que Vercel no los publique.
 tests/
+# Ni lo que no se ve en ella.
+Portafolio/
+IDEAS PORTFOLIO.txt
+README.md
+Dockerfile
+docker-compose.yml
+sonar-project.properties

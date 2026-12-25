@@ -1,65 +1,54 @@
-# Portfolio Personal Interactivo
+# Portfolio de Francisco Javier Párraga Oliver
 
-¡Bienvenidos al lanzamiento oficial de mi portfolio personal! Este proyecto representa mi visión como desarrollador Front-end, combinando diseño moderno con funcionalidad intuitiva. Desarrollado con las últimas tecnologías web, este portfolio no solo muestra mi experiencia y habilidades, sino que también demuestra mi capacidad para crear interfaces de usuario atractivas y responsivas.
+Mi web personal: quién soy, mi experiencia, mis estudios y mis proyectos.
 
-## Características Principales
+**Verla: <https://portfolio-javieroliver-web.vercel.app/>**
 
--   **Modo Claro/Oscuro**: Interfaz adaptable con cambio de tema.
--   **Personalización de Colores**: 4 esquemas de color diferentes para elegir.
--   **Multilingüe**: Soporte para español e inglés, cargados dinámicamente.
--   **Galería de Proyectos**: Carrusel interactivo con botones para mostrar múltiples imágenes por proyecto.
--   **Visor de Imágenes**: Previsualización en pantalla grande (lightbox) para las imágenes de los proyectos.
--   **Diseño Responsivo**: Adaptable a todos los dispositivos, desde móviles hasta escritorio.
--   **Sección de Experiencia**: Muestra experiencia laboral relevante.
--   **Habilidades Técnicas**: Visualización interactiva de competencias.
--   **Enlaces Directos**: Conexiones a redes sociales y CV descargable.
+Está hecha con HTML, CSS y JavaScript, sin frameworks ni compilación, y con una
+API pequeña en Node.js.
 
-## Tecnologías Utilizadas
+## Qué tiene
 
--   HTML5
--   CSS3
-    -   Variables CSS
-    -   Flexbox
-    -   Grid
-    -   Animaciones
--   JavaScript
-    -   Manipulación del DOM
-    -   Event Listeners
-    -   Async/Await (para carga de idiomas)
-    -   Fetch API
+- Español e inglés, modo claro y oscuro y cuatro colores.
+- Proyectos con búsqueda, filtros y orden por fecha.
+- Formulario de contacto (Formspree) y CV en PDF.
+- Se maneja con teclado y lector de pantalla, y respeta «reducir movimiento».
 
-## Características Técnicas
+## Cómo está organizado
 
--   **Internacionalización (i18n)**: Carga dinámica de contenido en español e inglés desde archivos JSON.
--   **Interactividad**: Cambio dinámico de temas y colores.
--   **Galería Interactiva**: Carrusel de imágenes con controles de JavaScript y `scroll-behavior: smooth`.
--   **Visor Lightbox**: Modal de JS para previsualización de imágenes, que bloquea el scroll del body.
--   **Animaciones**: Barras de progreso animadas para habilidades.
--   **Optimización**: Código limpio y bien estructurado.
--   **Accesibilidad**: Estructura semántica HTML.
+| Carpeta | Qué hay |
+| --- | --- |
+| `index.html`, `css/`, `js/` | La web. Cada parte tiene su módulo en `js/modules/`; los textos de los dos idiomas están en `translations.js`. |
+| `api/` | Funciones de Vercel: avisos de visitas y clics, y errores de JavaScript, a Discord. |
+| `tests/` | Pruebas de la API y de los textos. |
 
-## Secciones del Portfolio
+## Arrancarla en tu PC
 
-1.  **Perfil Personal**
-    -   Información de contacto
-    -   Descripción profesional
-    -   Enlaces a redes sociales
+```bash
+npx serve .
+```
 
-2.  **Experiencia Laboral**
-    -   Historial de trabajo
-    -   Descripción de roles y responsabilidades
+La web funciona así entera, menos la API. Para probar también la API hace falta
+la CLI de Vercel (`vercel dev`) y las direcciones de los canales de Discord en
+variables de entorno: `DISCORD_WEBHOOK_URL`, `DISCORD_PROJECT_WEBHOOK_URL`,
+`DISCORD_SOCIAL_WEBHOOK_URL`, `DISCORD_CV_WEBHOOK_URL` y
+`DISCORD_ERRORS_WEBHOOK_URL`.
 
-3.  **Habilidades Técnicas**
-    -   Front-end
-    -   Back-end
-    -   Herramientas
+## Pruebas
 
-4.  **Proyectos**
-    -   Múltiples proyectos con descripciones, tags y enlaces.
-    -   Galería de imágenes por proyecto.
+```bash
+npm test
+```
 
-## Contacto
+No hay que instalar nada: usan el ejecutor de pruebas de Node (22 o superior) y
+se pasan solas en cada subida con GitHub Actions.
 
--   Email: javip200555@gmail.com
--   Teléfono: +34-622645922
--   LinkedIn: [Francisco Javier Párraga Oliver](http://www.linkedin.com/in/francisco-javier-p%C3%A1rraga-oliver-94106629a)
+## Qué protege la API
+
+- Solo acepta avisos que vienen de mis webs, y un máximo por visitante cada diez
+  minutos.
+- La IP se guarda anonimizada.
+- Lo que manda el navegador se recorta, y los valores con nombre tienen que estar
+  en una lista.
+- Los errores de Discord se quedan en el servidor: a quien llama no se le cuenta
+  nada por dentro.

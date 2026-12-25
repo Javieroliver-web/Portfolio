@@ -1,3 +1,21 @@
+// Orden de las tarjetas. Por fecha manda data-date, no el sitio en el HTML: antes
+// «Más recientes» enseñaba primero el proyecto más antiguo (25/12/2026).
+export const compareProjects = (sortType) => (a, b) => {
+    const inHtmlOrder = Number(a.dataset.originalIndex) - Number(b.dataset.originalIndex);
+    switch (sortType) {
+        case 'az':
+            return a.dataset.title.localeCompare(b.dataset.title);
+        case 'za':
+            return b.dataset.title.localeCompare(a.dataset.title);
+        case 'oldest':
+            return a.dataset.date.localeCompare(b.dataset.date) || inHtmlOrder;
+        case 'newest':
+            return b.dataset.date.localeCompare(a.dataset.date) || inHtmlOrder;
+        default:
+            return inHtmlOrder;
+    }
+};
+
 export const initProjects = () => {
     // ── Galería de Proyectos (Scroll) ────────────────────────────────────────
     document.addEventListener("click", (e) => {
@@ -48,26 +66,9 @@ export const initProjects = () => {
     // Guardar orden original
     allProjects.forEach((el, index) => el.dataset.originalIndex = index);
 
-    const sortProjects = (projectsArray, sortType) => {
-        return projectsArray.sort((a, b) => {
-            switch (sortType) {
-                case 'az':
-                    return a.dataset.title.localeCompare(b.dataset.title);
-                case 'za':
-                    return b.dataset.title.localeCompare(a.dataset.title);
-                case 'oldest':
-                    return parseInt(b.dataset.originalIndex) - parseInt(a.dataset.originalIndex);
-                case 'newest':
-                case 'default':
-                default:
-                    return parseInt(a.dataset.originalIndex) - parseInt(b.dataset.originalIndex);
-            }
-        });
-    };
-
     const applyFiltersAndSort = () => {
         // Filtrar por categoría (data-tags) y texto de búsqueda (título y descripción)
-        let filteredProjects = allProjects.filter(project => {
+        const filteredProjects = allProjects.filter(project => {
             const matchesFilter = currentFilter === 'all' || (project.dataset.tags && project.dataset.tags.includes(currentFilter));
             
             const tags = project.dataset.tags || '';
@@ -79,8 +80,7 @@ export const initProjects = () => {
         });
 
         // Ordenar
-        const sortType = sortSelect.value;
-        filteredProjects = sortProjects(filteredProjects, sortType);
+        filteredProjects.sort(compareProjects(sortSelect.value));
 
         // Renderizar
         projectsList.innerHTML = '';

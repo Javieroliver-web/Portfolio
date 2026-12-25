@@ -31,6 +31,11 @@ export const resetTypewriter = (lang = 'es') => {
     twCharIndex = 0;
     twDeleting = false;
     const typewriterEl = document.getElementById('typewriter-text');
+    // Quien ha pedido menos movimiento en su sistema ve el texto quieto.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (typewriterEl) typewriterEl.textContent = (typewriterRoles[lang] || typewriterRoles['es'])[0];
+        return;
+    }
     if (typewriterEl) typewriterEl.textContent = '';
     
     const typewriterTick = () => {
